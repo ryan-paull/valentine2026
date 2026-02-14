@@ -1,0 +1,170 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("images/heart-bg.jpg");
+    font-family: "Love Ya Like A Sister", cursive;
+}
+
+/* Envelope Screen */
+#envelope-container {
+    text-align: center;
+    cursor:pointer;
+    font-weight: 400;
+}
+
+#envelope-container p {
+    position: absolute;
+    top: 52%;              /* adjust until centered nicely */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;       /* adjust size */
+    color: black;          /* or white depending on image */
+    pointer-events: none;  /* allows clicking through text */
+}
+
+.letter-window {
+    background-color: #FFB6C1;
+    width: 290px;         /* Set desired width */
+    margin: 0 auto;       /* Optional: center horizontally */
+    border-radius: 8px;   /* Optional: rounded corners */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* Optional: subtle shadow */
+}
+
+@keyframes pulse {
+    0% {
+        transform:scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+#envelope{
+    width: 300px;
+    animation: pulse 1.5s infinite;
+    cursor: pointer;
+}
+
+#letter-container{
+    display: none;
+    position:fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+}
+
+.letter-window{
+    width: 90vw;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;    align-items: center;
+    text-align: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 12px;
+    gap: 1px;
+    transform: scale(1.2);
+    opacity: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.letter-window.open {
+    transform: scale(1);
+    opacity: 1;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.letter-window.taller {
+    min-height: 500px;
+}
+
+h1 {
+    font-size: 30px;
+    margin:0;
+}
+
+p {
+    font-size: 40px;
+}
+
+.yes-btn,.no-btn {
+    cursor: pointer;
+}
+
+.img-message{
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.m-img {
+    width: 200px;
+    opacity: 1;
+    transition: opacity 0.35s ease, transform 0.4s ease;
+    border-radius: 10px;
+}
+
+.letter-window.final .cat {
+    width: 180px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    position: relative;
+}
+
+.yes-wrapper,.no-wrapper {
+    /* position:relative; */
+    width: 100px;
+    background-color: rgba(235, 21, 21, 0.5);
+    border-radius: 12px;
+    p {
+        font-size: 25px;
+    }
+}
+
+.btn {
+    width: 120px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.yes-btn,
+.no-btn {
+width: 80px;
+height: auto;
+display: inline-block;
+}
+
+.no-btn {
+    z-index: 1;
+    position: relative;
+    transition: transform 0.15s ease;
+    cursor: default;
+}
+
+.final-text{
+    font-size: 22px;
+    line-height: 1.4;
+    text-align: center;
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: rgba(255,240,240,0.5);
+    border-radius: 12px;
+}
+
+.m-img.bigger {
+    transform: scale(1.55);
+    transform-origin: center top; /* grows downward, not into the title */
+}
